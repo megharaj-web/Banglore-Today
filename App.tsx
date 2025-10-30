@@ -16,8 +16,8 @@ const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [cityQuery, setCityQuery] = useState<string>('Bangalore');
-  const [currentCity, setCurrentCity] = useState<string>('Bangalore');
+  const [cityQuery, setCityQuery] = useState<string>('New York');
+  const [currentCity, setCurrentCity] = useState<string>('New York');
 
   useEffect(() => {
     if (!currentCity) {
@@ -99,7 +99,7 @@ const App: React.FC = () => {
             {capitalize(currentCity)} Today
           </h1>
           <p className="mt-2 text-lg text-gray-600">
-            AI-Powered Weather, News & Events Updates for any city in India
+            AI-Powered Weather, News & Events Updates for any city in the world
           </p>
         </header>
 
@@ -108,7 +108,7 @@ const App: React.FC = () => {
               type="text"
               value={cityQuery}
               onChange={(e) => setCityQuery(e.target.value)}
-              placeholder="Enter a city in India (e.g., Mumbai)"
+              placeholder="Enter any city (e.g., London, Tokyo)"
               className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
               aria-label="City search input"
             />
