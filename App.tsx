@@ -8,6 +8,7 @@ const App: React.FC = () => {
   const [weather, setWeather] = useState<string>('');
   const [news, setNews] = useState<string>('');
   const [worldNews, setWorldNews] = useState<string>('');
+  const [sportsNews, setSportsNews] = useState<string>('');
   const [stockNews, setStockNews] = useState<string>('');
   const [events, setEvents] = useState<string>('');
   const [sources, setSources] = useState<Source[]>([]);
@@ -44,6 +45,7 @@ const App: React.FC = () => {
             setWeather(data.weatherForecast || 'No weather data available.');
             setNews(data.recentNews || 'No news data available.');
             setWorldNews(data.worldNews || 'No world news data available.');
+            setSportsNews(data.sportsNews || 'No sports news data available.');
             setStockNews(data.stockMarketNews || 'No stock market news data available.');
             setEvents(data.upcomingEvents || 'No upcoming events data available.');
         } catch (parseError) {
@@ -52,6 +54,7 @@ const App: React.FC = () => {
              setWeather("Could not load weather information.");
              setNews("Could not load news information.");
              setWorldNews("Could not load world news information.");
+             setSportsNews("Could not load sports news information.");
              setStockNews("Could not load stock market news information.");
              setEvents("Could not load upcoming events information.");
         }
@@ -118,6 +121,16 @@ const App: React.FC = () => {
                   World News
                 </h2>
                 <p className="text-gray-300 leading-relaxed">{worldNews}</p>
+              </div>
+
+              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
+                <h2 className="text-2xl font-bold mb-4 text-orange-400 flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  Sports News
+                </h2>
+                <p className="text-gray-300 leading-relaxed">{sportsNews}</p>
               </div>
 
               <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
