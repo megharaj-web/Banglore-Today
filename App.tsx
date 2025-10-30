@@ -89,13 +89,13 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen text-gray-100 font-sans p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen text-gray-900 font-sans p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-8">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-600">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-indigo-600">
             {capitalize(currentCity)} Today
           </h1>
-          <p className="mt-2 text-lg text-gray-400">
+          <p className="mt-2 text-lg text-gray-600">
             AI-Powered Weather, News & Events Updates for any city in India
           </p>
         </header>
@@ -106,12 +106,12 @@ const App: React.FC = () => {
               value={cityQuery}
               onChange={(e) => setCityQuery(e.target.value)}
               placeholder="Enter a city in India (e.g., Mumbai)"
-              className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+              className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 placeholder-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
               aria-label="City search input"
             />
             <button
               type="submit"
-              className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors disabled:bg-indigo-800 disabled:cursor-not-allowed"
+              className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50 transition-colors disabled:bg-indigo-400 disabled:cursor-not-allowed"
               disabled={loading || !cityQuery.trim()}
               aria-label="Search city"
             >
@@ -125,71 +125,71 @@ const App: React.FC = () => {
               <Loader />
             </div>
           ) : error ? (
-            <div className="bg-red-900/50 border border-red-700 text-red-300 px-4 py-3 rounded-lg text-center">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg text-center">
               <p className="font-bold">An Error Occurred</p>
               <p>{error}</p>
             </div>
           ) : (
             (weather || news || worldNews || sportsNews || stockNews || events) && (
             <div className="space-y-8 animate-fade-in">
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-indigo-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-indigo-600 flex items-center">
                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                   </svg>
                   Weather Forecast
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{weather}</p>
+                <p className="text-gray-700 leading-relaxed">{weather}</p>
               </div>
 
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                 <h2 className="text-2xl font-bold mb-4 text-purple-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                 <h2 className="text-2xl font-bold mb-4 text-purple-600 flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 12h6m-1 8h.01" />
                     </svg>
                     Recent News
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{news}</p>
+                <p className="text-gray-700 leading-relaxed">{news}</p>
               </div>
               
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-cyan-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-cyan-600 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9" />
                   </svg>
                   World News
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{worldNews}</p>
+                <p className="text-gray-700 leading-relaxed">{worldNews}</p>
               </div>
 
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-orange-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-orange-500 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                   Sports News
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{sportsNews}</p>
+                <p className="text-gray-700 leading-relaxed">{sportsNews}</p>
               </div>
 
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-yellow-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-yellow-500 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
                   Stock Market News
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{stockNews}</p>
+                <p className="text-gray-700 leading-relaxed">{stockNews}</p>
               </div>
               
-              <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-green-400 flex items-center">
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-green-600 flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   Upcoming Events
                 </h2>
-                <p className="text-gray-300 leading-relaxed">{events}</p>
+                <p className="text-gray-700 leading-relaxed">{events}</p>
               </div>
 
               {sources.length > 0 && <SourceList sources={sources} />}
