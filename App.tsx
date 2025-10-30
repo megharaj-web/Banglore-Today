@@ -8,6 +8,7 @@ const App: React.FC = () => {
   const [weather, setWeather] = useState<string>('');
   const [news, setNews] = useState<string>('');
   const [worldNews, setWorldNews] = useState<string>('');
+  const [politicalNews, setPoliticalNews] = useState<string>('');
   const [sportsNews, setSportsNews] = useState<string>('');
   const [stockNews, setStockNews] = useState<string>('');
   const [events, setEvents] = useState<string>('');
@@ -51,6 +52,7 @@ const App: React.FC = () => {
             const data = JSON.parse(responseText);
             setWeather(data.weatherForecast || 'No weather data available.');
             setNews(data.recentNews || 'No news data available.');
+            setPoliticalNews(data.politicalNews || 'No political news data available.');
             setWorldNews(data.worldNews || 'No world news data available.');
             setSportsNews(data.sportsNews || 'No sports news data available.');
             setStockNews(data.stockMarketNews || 'No stock market news data available.');
@@ -60,6 +62,7 @@ const App: React.FC = () => {
              setError(`Failed to process the information for ${currentCity}. The AI response was not in the expected format.`);
              setWeather("");
              setNews("");
+             setPoliticalNews("");
              setWorldNews("");
              setSportsNews("");
              setStockNews("");
@@ -130,7 +133,7 @@ const App: React.FC = () => {
               <p>{error}</p>
             </div>
           ) : (
-            (weather || news || worldNews || sportsNews || stockNews || events) && (
+            (weather || news || worldNews || sportsNews || stockNews || events || politicalNews) && (
             <div className="space-y-8 animate-fade-in">
               <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
                 <h2 className="text-2xl font-bold mb-4 text-indigo-600 flex items-center">
@@ -150,6 +153,16 @@ const App: React.FC = () => {
                     Recent News
                 </h2>
                 <p className="text-gray-700 leading-relaxed">{news}</p>
+              </div>
+
+              <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
+                <h2 className="text-2xl font-bold mb-4 text-slate-600 flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                  </svg>
+                  Political News
+                </h2>
+                <p className="text-gray-700 leading-relaxed">{politicalNews}</p>
               </div>
               
               <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-200/80">
