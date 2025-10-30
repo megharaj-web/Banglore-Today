@@ -8,9 +8,9 @@ if (!API_KEY) {
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
 
-export async function fetchBangaloreInfo(): Promise<GenerateContentResponse> {
+export async function fetchCityInfo(city: string): Promise<GenerateContentResponse> {
   const prompt = `
-    Explain the weather forecast, recent news, top world news headlines, top sports news, upcoming big events, and recent stock market news relevant to Bangalore, India.
+    Explain the weather forecast, recent news, top world news headlines, top sports news, upcoming big events, and recent stock market news relevant to ${city}, India.
     Provide a concise summary for each.
     Structure the response as a single, valid JSON object with six keys: "weatherForecast" (string), "recentNews" (string), "worldNews" (string), "sportsNews" (string), "upcomingEvents" (string), and "stockMarketNews" (string).
     Do not wrap the JSON in markdown backticks.
@@ -26,7 +26,7 @@ export async function fetchBangaloreInfo(): Promise<GenerateContentResponse> {
     });
     return response;
   } catch (error) {
-    console.error("Error fetching data from Gemini API:", error);
+    console.error(`Error fetching data for ${city} from Gemini API:`, error);
     throw error;
   }
 }

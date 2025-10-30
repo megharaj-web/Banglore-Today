@@ -1,5 +1,5 @@
 {
-  "name": "Bangalore Today: Weather & News",
-  "description": "An AI-powered dashboard providing the latest weather forecast and recent news for Bangalore, powered by Gemini with Google Search grounding for up-to-date, accurate information.",
+  "name": "City Pulse India: Weather & News",
+  "description": "An AI-powered dashboard providing the latest weather, news, and events for any city in India. Powered by Gemini with Google Search grounding for up-to-date, accurate information.",
   "requestFramePermissions": []
 }

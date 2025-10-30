@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchBangaloreInfo } from './services/geminiService';
+import { fetchCityInfo } from './services/geminiService';
 import type { Source } from './types';
 import Loader from './components/Loader';
 import SourceList from './components/SourceList';
@@ -15,12 +15,20 @@ const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [cityQuery, setCityQuery] = useState<string>('Bangalore');
+  const [currentCity, setCurrentCity] = useState<string>('Bangalore');
+
   useEffect(() => {
+    if (!currentCity) {
+      setLoading(false);
+      return;
+    }
+
     const getInfo = async () => {
       try {
         setLoading(true);
         setError(null);
-        const response = await fetchBangaloreInfo();
+        const response = await fetchCityInfo(currentCity);
         
         const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
         const extractedSources: Source[] = groundingChunks
@@ -33,7 +41,6 @@ const App: React.FC = () => {
         setSources(extractedSources);
 
         let responseText = response.text.trim();
-        // Clean the response text if it's wrapped in markdown json block
         if (responseText.startsWith('```json')) {
           responseText = responseText.substring(7, responseText.length - 3).trim();
         } else if (responseText.startsWith('```')) {
@@ -50,13 +57,13 @@ const App: React.FC = () => {
             setEvents(data.upcomingEvents || 'No upcoming events data available.');
         } catch (parseError) {
              console.error("Failed to parse JSON response:", responseText);
-             setError("Failed to process the information from the AI. The response was not in the expected format.");
-             setWeather("Could not load weather information.");
-             setNews("Could not load news information.");
-             setWorldNews("Could not load world news information.");
-             setSportsNews("Could not load sports news information.");
-             setStockNews("Could not load stock market news information.");
-             setEvents("Could not load upcoming events information.");
+             setError(`Failed to process the information for ${currentCity}. The AI response was not in the expected format.`);
+             setWeather("");
+             setNews("");
+             setWorldNews("");
+             setSportsNews("");
+             setStockNews("");
+             setEvents("");
         }
       } catch (err) {
         console.error(err);
@@ -67,19 +74,50 @@ const App: React.FC = () => {
     };
 
     getInfo();
-  }, []);
+  }, [currentCity]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (cityQuery.trim() && cityQuery.trim().toLowerCase() !== currentCity.toLowerCase()) {
+      setCurrentCity(cityQuery.trim());
+    }
+  };
+
+  const capitalize = (s: string) => {
+    if (typeof s !== 'string' || s.length === 0) return ''
+    return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+  }
 
   return (
     <div className="min-h-screen text-gray-100 font-sans p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-8">
           <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-600">
-            Bangalore Today
+            {capitalize(currentCity)} Today
           </h1>
           <p className="mt-2 text-lg text-gray-400">
-            AI-Powered Weather, News & Events Updates
+            AI-Powered Weather, News & Events Updates for any city in India
           </p>
         </header>
+
+        <form onSubmit={handleSearch} className="mb-8 flex flex-col sm:flex-row gap-2 max-w-lg mx-auto">
+            <input
+              type="text"
+              value={cityQuery}
+              onChange={(e) => setCityQuery(e.target.value)}
+              placeholder="Enter a city in India (e.g., Mumbai)"
+              className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+              aria-label="City search input"
+            />
+            <button
+              type="submit"
+              className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors disabled:bg-indigo-800 disabled:cursor-not-allowed"
+              disabled={loading || !cityQuery.trim()}
+              aria-label="Search city"
+            >
+              Search
+            </button>
+        </form>
 
         <main>
           {loading ? (
@@ -92,7 +130,8 @@ const App: React.FC = () => {
               <p>{error}</p>
             </div>
           ) : (
-            <div className="space-y-8">
+            (weather || news || worldNews || sportsNews || stockNews || events) && (
+            <div className="space-y-8 animate-fade-in">
               <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700">
                 <h2 className="text-2xl font-bold mb-4 text-indigo-400 flex items-center">
                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -155,6 +194,7 @@ const App: React.FC = () => {
 
               {sources.length > 0 && <SourceList sources={sources} />}
             </div>
+            )
           )}
         </main>
       </div>
